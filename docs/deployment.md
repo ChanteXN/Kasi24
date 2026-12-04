@@ -58,7 +58,14 @@ Repository → Settings → Secrets and variables → Actions → **New reposito
 | `SUPABASE_PROJECT_REF` | Supabase project ref |
 | `SUPABASE_DB_PASSWORD` | Supabase database password |
 
+Add them as **repository** secrets, not environment secrets. The Vercel job runs in the `preview` environment for PRs and `production` for `main`, so a secret saved under only one environment is empty in the other. Names must match exactly (all capitals).
+
 Optional: Settings → Environments → `production` → add required reviewers so production deploys wait for approval.
+
+### Troubleshooting
+
+- **`Error: No existing credentials found. Please run vercel login or pass "--token"`** means `VERCEL_TOKEN` was empty in the job.
+- **Until the secrets are added, both deploy jobs skip themselves** and pass with a warning that names the missing secrets (shown on the run's summary page). This applies to PR previews and to `main`, so **a green run on `main` does not mean anything was deployed** until all six secrets exist. Once they are added, the next run deploys automatically.
 
 ## Notes
 
